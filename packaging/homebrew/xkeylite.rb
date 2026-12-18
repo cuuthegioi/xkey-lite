@@ -1,6 +1,6 @@
 cask "xkeylite" do
-  version "1.0.0"
-  sha256 "ba465be612d16d6681b21f606eb28a6eac0c2d0a81bc5970035b915d9892896d"
+  version "1.0.1"
+  sha256 "b842f90f363ee4187b55ea3741999571d4840b14c860b32a0b247bec0125a9ce"
 
   url "https://github.com/cuuthegioi/xkey-lite/releases/download/v#{version}/XKeyLite-#{version}.zip"
   name "XKeyLite"
