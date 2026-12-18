@@ -434,3 +434,23 @@ private final class TransitionRecorder: @unchecked Sendable {
         lock.unlock()
     }
 }
+
+final class SecureInputOverlayMessageTests: XCTestCase {
+    /// A stuck lock screen gets the fix steps, not "loginwindow is blocking XKey".
+    func testLoginWindowHolderGetsTheFixSteps() {
+        for name in ["loginwindow", "com.apple.loginwindow"] {
+            XCTAssertTrue(SecureInputOverlay.isLoginWindow(name), name)
+            let subtitle = SecureInputOverlay.subtitle(for: name)
+            XCTAssertNotEqual(subtitle, "\(name) đang chặn XKey xử lý Tiếng Việt", "loginwindow needs the fix steps, not the blocking message")
+            XCTAssertTrue(subtitle.contains("\n"), "the fix goes on its own line: \(subtitle)")
+            XCTAssertFalse(subtitle.contains(name), "the raw process name is not the message: \(subtitle)")
+        }
+    }
+
+    func testOtherHoldersStillNameTheApp() {
+        XCTAssertFalse(SecureInputOverlay.isLoginWindow("1Password"))
+        let subtitle = SecureInputOverlay.subtitle(for: "1Password")
+        XCTAssertTrue(subtitle.contains("1Password"), subtitle)
+        XCTAssertFalse(subtitle.contains("\n"), subtitle)
+    }
+}

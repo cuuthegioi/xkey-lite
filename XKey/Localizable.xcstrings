@@ -5680,6 +5680,22 @@
         }
       }
     },
+    "Lỗi macOS: màn hình khóa vẫn giữ Secure Input sau khi mở khóa.\nĐăng xuất rồi đăng nhập lại để sửa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bug: the lock screen still holds Secure Input after unlocking.\nLog out and log back in to fix it."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 错误：解锁后锁屏仍占用安全输入。\n请注销后重新登录以修复。"
+          }
+        }
+      }
+    },
     "Lỗi định dạng JSON" : {
       "extractionState" : "stale",
       "localizations" : {
